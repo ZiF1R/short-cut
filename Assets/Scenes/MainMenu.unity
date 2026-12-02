@@ -214,7 +214,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &38280322
 RectTransform:
   m_ObjectHideFlags: 0
@@ -230,9 +230,9 @@ RectTransform:
   - {fileID: 500392995}
   m_Father: {fileID: 303167469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1385, y: -79.5}
   m_SizeDelta: {x: 200, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &38280323
@@ -673,7 +673,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1191156991
+    rgba: 4288479046
   m_fontColor: {r: 0.2745098, g: 1, b: 0.6117647, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2911,7 +2911,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1191156991
+    rgba: 4288479046
   m_fontColor: {r: 0.2745098, g: 1, b: 0.6117647, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3815,7 +3815,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1637448447
+    rgba: 4286224737
   m_fontColor: {r: 0.38, g: 0.6, b: 0.48, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3906,7 +3906,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1704374722
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3922,9 +3922,9 @@ RectTransform:
   - {fileID: 1214540273}
   m_Father: {fileID: 303167469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1135, y: -79.5}
   m_SizeDelta: {x: 200, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1704374723
@@ -4143,19 +4143,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1022943296310279598, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
       propertyPath: m_NormalizedViewPortRect.x
-      value: 0
+      value: 0.00234375
       objectReference: {fileID: 0}
     - target: {fileID: 1022943296310279598, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
       propertyPath: m_NormalizedViewPortRect.y
-      value: 0
+      value: 0.013888889
       objectReference: {fileID: 0}
     - target: {fileID: 1022943296310279598, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
-      value: 1
+      value: 0.9953125
       objectReference: {fileID: 0}
     - target: {fileID: 1022943296310279598, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
       propertyPath: m_NormalizedViewPortRect.height
-      value: 1
+      value: 0.97222227
       objectReference: {fileID: 0}
     - target: {fileID: 4934640797766776687, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4202,12 +4202,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
---- !u!4 &1752531066
+--- !u!4 &1752531066 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4934640797766776687, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
   m_PrefabInstance: {fileID: 1752531065}
   m_PrefabAsset: {fileID: 0}
---- !u!20 &1752531070
+--- !u!20 &1752531070 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 1022943296310279598, guid: 049bf1cd2c9125b46a67f2803ec259c1, type: 3}
   m_PrefabInstance: {fileID: 1752531065}
@@ -4410,7 +4410,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1637448447
+    rgba: 4286224737
   m_fontColor: {r: 0.38, g: 0.6, b: 0.48, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3

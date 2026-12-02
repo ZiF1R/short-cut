@@ -11564,6 +11564,36 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 39e945bb888adcd458092c7bfc450f5f, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: d252b00d009b49b096834a5f917413bb, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: a321305d506947ac9bc8a1d804753c50, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 4e7b8531e318414d9664f8bfab9ef50b, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: a2e71e41bb70479fac4e5a3433e12016, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: d0eefd602bc9410fa32c967ac8f4574a, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 796456fb36f6471c81188b091611534c, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 8789c7d7120a4950b0a6832f9273961f, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: c59e5fc200cd4e0285a0307b32737011, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 56c61e396f3c4ccfbc6d62a4bbf49b65, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 5075975dac604edb923c5973ea2e64c1, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 839
@@ -11574,26 +11604,36 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 1
     m_Data: {fileID: -1961407116906537402, guid: e9fc0e6e24021ab4a80bbdd0931139f1, type: 3}
-  m_TileMatrixArray:
   - serializedVersion: 2
-    m_RefCount: 920
-    m_Data:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: 13df4db07f514fa1b6dd9d45d3662bd6, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: 5f0d1395a87049708fd4eeb18b22b8d0, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: 4ff908c695e9492ca6817ae94ded25fc, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: dd949a6ba15a4e09a5360eed07e33a1e, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: ca522e1b66fd4d84b58f2375e7a960c1, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: fc0c984c83c545a99276e1743893d0af, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: 3d5d8ea5c2e24f5fa1933647df2aff3a, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: e8cd3754eed74a0d91e8f6ee268a009e, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: 84df7db44c0949e59755b3714812760c, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 21300000, guid: 6a50f4b06c494a17afd49281393363ec, type: 3}
   m_TileColorArray:
   - serializedVersion: 2
     m_RefCount: 920

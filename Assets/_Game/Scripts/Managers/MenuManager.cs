@@ -32,6 +32,7 @@ public class MenuManager : MonoBehaviour
 		#endif
 
 		UpdateUI();
+		TitleScreen.Show();
 	}
 
 	void UpdateUI()

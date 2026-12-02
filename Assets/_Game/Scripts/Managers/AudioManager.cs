@@ -51,6 +51,8 @@ public class AudioManager : MonoBehaviour
 	};
 
 	private AudioClip _currentMusic;
+	private AudioClip _pendingMusic;
+	private bool _audioUnlocked;
 	private float _lastSliderTick;
 
 	void Awake()
@@ -73,7 +75,25 @@ public class AudioManager : MonoBehaviour
 	void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 	{
 		bool isLevel = scene.name.StartsWith("Level_", StringComparison.Ordinal);
-		PlayMusic(isLevel ? levelTheme : menuTheme);
+		_pendingMusic = isLevel ? levelTheme : menuTheme;
+
+		// в уровнях титульного экрана нет — звук доступен сразу
+		if (isLevel) UnlockAudio();
+
+		if (_audioUnlocked) PlayMusic(_pendingMusic);
+	}
+
+	/// <summary>
+	/// Разрешить старт музыки. Нужно первое взаимодействие игрока
+	/// (WebGL не даёт запускать аудио до жеста) — титульный экран
+	/// вызывает это при закрытии.
+	/// </summary>
+	public void UnlockAudio()
+	{
+		if (_audioUnlocked) return;
+
+		_audioUnlocked = true;
+		if (_pendingMusic != null) PlayMusic(_pendingMusic);
 	}
 
 	/// <summary>
