@@ -763,10 +763,10 @@ MonoBehaviour:
   ground: {fileID: 10060793}
   sortingLayer: Ground
   sortingOrder: 1
-  color: {r: 0.6650944, g: 0.95631665, b: 1, a: 0.3529412}
+  color: {r: 0.47058824, g: 1, b: 0.9803922, a: 1}
   speed: 3.5
-  spawnInterval: 0.8
-  maxPulses: 4
+  spawnInterval: 0.55
+  maxPulses: 7
   minSteps: 4
   maxSteps: 10
 --- !u!1 &16468856

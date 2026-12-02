@@ -236,10 +236,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76908f98f46f1404e99150806512ccb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTrail
-  lifetime: 0.35
+  lifetime: 0.45
   width: 0.2
-  headColor: {r: 0.75, g: 0.99, b: 1, a: 0.9}
-  tailColor: {r: 0.15, g: 0.55, b: 0.75, a: 0}
+  headColor: {r: 0.47058824, g: 1, b: 0.9803922, a: 1}
+  tailColor: {r: 0.1, g: 0.62, b: 0.72, a: 0}
   sortingLayer: Entities
   sortingOrder: 0
 --- !u!96 &8418238865416672602
