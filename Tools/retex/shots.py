@@ -92,9 +92,10 @@ def parse_tilemaps(scene):
 
 
 def board_bounds(data, layers):
+    # maze walls + frame ring + 2 cells of plate margin on each side
     xs = [c[0] for c in data['walls']]
     ys = [c[1] for c in data['walls']]
-    return min(xs) - 1, min(ys) - 1, max(xs) + 2, max(ys) + 2
+    return min(xs) - 3, min(ys) - 3, max(xs) + 4, max(ys) + 4
 
 
 def glow_blob(size, color, alpha, blur):
