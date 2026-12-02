@@ -577,10 +577,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCBBackgroundGenerator
   seed: 4
-  traceCount: 50
+  traceCount: 110
   chipCount: 10
-  padCount: 80
-  areaSize: {x: 22, y: 14}
+  padCount: 180
+  areaSize: {x: 30, y: 22}
   traceColor: {r: 0.1, g: 0.18, b: 0.28, a: 1}
   chipColor: {r: 0.052064806, g: 0.05660379, b: 0.055365887, a: 1}
   padColor: {r: 0.15, g: 0.25, b: 0.35, a: 1}
