@@ -26,12 +26,14 @@ def _find_zlib(data):
 
 class Cel:
     def __init__(self):
-        self.prefix = b''        # header bytes before pixel data (verbatim)
+        self.prefix = b''        # cel header + WORD w,h (verbatim)
         self.suffix = b''        # bytes after the zlib stream (verbatim)
         self.compressed = False  # True: zlib payload, False: raw payload
+        self.x = 0
+        self.y = 0
         self.w = 0
         self.h = 0
-        self.pixels = None       # flat list of (r,g,b,a)
+        self.pixels = None       # flat list of (r,g,b,a), size = w*h
 
     @property
     def colors(self):
@@ -56,6 +58,13 @@ class Frame:
 
 class Sprite:
     def __init__(self, data):
+        self._init(data)
+
+    @classmethod
+    def loads(cls, data):
+        return cls(data)
+
+    def _init(self, data):
         (size, magic, frames, w, h, depth, flags, speed,
          _z1, _z2, tidx, ncolors, pixwidth) = struct.unpack('<IHHHHHII I I B3xBH', data[:37])
         assert magic == 0xA5E0, 'not an aseprite file'
@@ -68,12 +77,14 @@ class Sprite:
             fbytes, fmagic, field_b, duration = struct.unpack('<IHHH', data[pos:pos + 10])
             chunks_dword = struct.unpack('<I', data[pos + 12:pos + 16])[0]
             n = field_b if field_b else chunks_dword
+            assert fmagic == 0xF1FA, 'bad frame magic'
             fr = Frame(duration)
+            fr.header = bytearray(data[pos:pos + 16])  # verbatim frame header
             fr.field_b_used = bool(field_b)
             cpos = pos + 16
             for _ in range(n):
                 csize, ctype = struct.unpack('<IHH', data[cpos:cpos + 8])[:2]
-                chunk = Chunk(ctype, data[cpos + 8:cpos + csize])
+                chunk = Chunk(ctype, data[cpos + 6:cpos + csize])
                 if ctype == 0x2005:
                     chunk.cel = self._parse_cel(chunk.data)
                 fr.chunks.append(chunk)
@@ -93,32 +104,23 @@ class Sprite:
         if z:
             start, end = z
             cel.compressed = True
-            cel.prefix = bytes(data[:start])
+            cel.prefix = bytes(data[:start])   # cel header (16B) + WORD w,h
             cel.suffix = bytes(data[end:])
             raw = zlib.decompress(data[start:end])
         else:
-            # raw pixels; try to find payload start so that len % (w*h) works
+            # raw pixels: 16-byte cel header + WORD w,h + pixel bytes
             cel.compressed = False
-            n = self.w * self.h * (4 if self.depth == 32 else 1)
-            raw = None
-            for start in range(10, 24):
-                if len(data) - start == n:
-                    raw = bytes(data[start:])
-                    cel.prefix = bytes(data[:start])
-                    break
-            assert raw is not None, 'cannot locate raw cel payload (%d vs %d)' % (len(data), n)
-        if raw[:4] in (b'\x10\x00\x10\x00',) or raw[:2] == b'\x10\x00':
-            pass
-        # prefix usually ends with the WORD w,h fields
-        if len(cel.prefix) >= 4:
-            cw, ch = struct.unpack('<HH', cel.prefix[-4:])
-            if cw in (self.w, self.w) and ch == self.h:
-                cel.w, cel.h = cw, ch
-                cel.prefix = cel.prefix[:-4]
-            else:
-                cel.w, cel.h = self.w, self.h
-        else:
-            cel.w, cel.h = self.w, self.h
+            cw, ch = struct.unpack('<HH', data[16:20])
+            n = cw * ch * (4 if self.depth == 32 else 1)
+            assert len(data) - 20 == n, \
+                'cannot locate raw cel payload (%d vs %d)' % (len(data) - 20, n)
+            cel.prefix = bytes(data[:20])
+            cel.suffix = b''
+            raw = bytes(data[20:])
+        # prefix = 16-byte cel header (layer, x, y, opacity, type, z, 5x0)
+        #          followed by WORD width, WORD height
+        cel.w, cel.h = struct.unpack('<HH', cel.prefix[16:20])
+        cel.x, cel.y = struct.unpack('<hh', cel.prefix[2:6])
         if self.depth == 32:
             cel.pixels = [tuple(raw[i:i + 4]) for i in range(0, len(raw), 4)]
         else:
@@ -138,25 +140,18 @@ class Sprite:
                 payload = bytearray(chunk.data)
                 if chunk.cel is not None:
                     cel = chunk.cel
-                    if cel.compressed:
-                        if self.depth == 32:
-                            raw = b''.join(struct.pack('<BBBB', *p) for p in cel.pixels)
-                        else:
-                            raw = bytes(cel.pixels)
-                        body = cel.prefix + struct.pack('<HH', cel.w, cel.h) \
-                            + zlib.compress(raw, 9) + cel.suffix
+                    if self.depth == 32:
+                        raw = b''.join(struct.pack('<BBBB', *p) for p in cel.pixels)
                     else:
-                        if self.depth == 32:
-                            raw = b''.join(struct.pack('<BBBB', *p) for p in cel.pixels)
-                        else:
-                            raw = bytes(cel.pixels)
+                        raw = bytes(cel.pixels)
+                    if cel.compressed:
+                        body = cel.prefix + zlib.compress(raw, 9) + cel.suffix
+                    else:
                         body = cel.prefix + raw
                     payload = body
                 chunks += struct.pack('<IH', 6 + len(payload), chunk.type) + payload
-            frame = bytearray()
-            frame += struct.pack('<IHHH', 16 + len(chunks), 0xF1FA, 0, fr.duration)
-            frame += b'\x00\x00'
-            frame += struct.pack('<I', len(fr.chunks))
+            frame = bytearray(fr.header)               # verbatim frame header
+            struct.pack_into('<I', frame, 0, 16 + len(chunks))
             frame += chunks
             frame_datas.append(bytes(frame))
 
@@ -173,11 +168,14 @@ class Sprite:
 
 def save_png(path, sp, scale=8):
     from PIL import Image
-    if sp.depth == 32:
-        img = Image.new('RGBA', (sp.w, sp.h), (0, 0, 0, 0))
-        img.putdata([tuple(p) for p in sp.frames[0].cels()[0].pixels])
-    else:
-        img = Image.new('RGBA', (sp.w, sp.h), (255, 0, 255, 255))
+    img = Image.new('RGBA', (sp.w, sp.h), (0, 0, 0, 0))
+    for cel in sp.frames[0].cels():
+        if sp.depth == 32:
+            cel_img = Image.new('RGBA', (cel.w, cel.h), (0, 0, 0, 0))
+            cel_img.putdata([tuple(p) for p in cel.pixels])
+        else:
+            cel_img = Image.new('RGBA', (cel.w, cel.h), (255, 0, 255, 255))
+        img.alpha_composite(cel_img, (cel.x, cel.y))
     img = img.resize((sp.w * scale, sp.h * scale), Image.NEAREST)
     img.save(path)
     return img

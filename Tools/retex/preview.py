@@ -28,16 +28,18 @@ TILE_DIR = {}
 
 
 def load_tile_sprites():
-    """sprite name -> RGBA PIL image (frame 0 of the aseprite file)."""
+    """sprite name -> RGBA PIL image (sprite-sized, cels placed at their bounds)."""
     out = {}
     for d, _, fs in os.walk(TILE):
         for fn in fs:
             if fn.endswith('.aseprite'):
                 name = fn[:-9]
                 sp = Sprite.load(os.path.join(d, fn))
-                cel = sp.frames[0].cels()[0]
                 img = Image.new('RGBA', (sp.w, sp.h), (0, 0, 0, 0))
-                img.putdata([tuple(p) for p in cel.pixels])
+                for cel in sp.frames[0].cels():
+                    ci = Image.new('RGBA', (cel.w, cel.h), (0, 0, 0, 0))
+                    ci.putdata([tuple(p) for p in cel.pixels])
+                    img.alpha_composite(ci, (cel.x, cel.y))
                 out[name] = img
     return out
 
